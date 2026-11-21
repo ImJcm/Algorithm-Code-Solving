@@ -64,6 +64,18 @@ jobs	return
 
 ※ 공지 - 2024년 11월 14일 문제 지문이 리뉴얼되었습니다. 기존에 제출한 코드가 통과하지 못할 수도 있습니다.
  */
+/*
+알고리즘 핵심
+우선순위 큐
+1. 입력으로 주어진 작업들을 요청시간을 기준으로 오름차순 정렬한다.
+2. 현재 시간을 기준으로 작업 요청 시간을 비교하여 대기 큐에 넣을지 결정한다.
+2-a. 남은 작업이 있고, 대기 큐가 비어있다면 현재 시간을 다음 작업의 요청시간으로 설정한다.
+2-b. 작업을 수행하고 업데이트된 현재 시간보다 요청 시간이 낮은 작업을 대기큐에 삽입한다.
+2-c. 대기큐에 우선순위에 따라 작업을 수행하고 반환 시간과 현재 시간을 업데이트한다.
+2-d. 남은 작업과 대기 큐가 모두 비어있다면 종료한다.
+3. 처리된 작업의 요청시간과 처리가 완료된 시간의 차이를 총 반환시간에 누적한다.
+4. 누적된 반환 시간으로 평균 반환 시간을 구한다.
+ */
 public class 디스크_컨트롤러 {
     static void main() {
         int[][] jobs = new int[][]{
@@ -114,7 +126,7 @@ public class 디스크_컨트롤러 {
             int all_turn_around_time = 0;
 
             while(!req_sorted_jobs.isEmpty() || !waiting_q.isEmpty()) {
-                if(!req_sorted_jobs.isEmpty() && req_sorted_jobs.peek().request_time > cur_time) {
+                if(!req_sorted_jobs.isEmpty() && req_sorted_jobs.peek().request_time > cur_time && waiting_q.isEmpty()) {
                     cur_time = req_sorted_jobs.peek().request_time;
                 }
                 while(!req_sorted_jobs.isEmpty() && req_sorted_jobs.peek().request_time <= cur_time) {
