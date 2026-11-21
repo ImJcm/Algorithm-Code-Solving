@@ -1,5 +1,6 @@
 package Lv3;
 
+import java.util.Comparator;
 import java.util.PriorityQueue;
 
 /*
@@ -97,7 +98,8 @@ public class 디스크_컨트롤러 {
         }
 
         private int ans;
-        private PriorityQueue<Job> pq;
+        private int jobs_size;
+        private PriorityQueue<Job> waiting_q,req_sorted_jobs;
 
         public int solution(int[][] jobs) {
             init_setting(jobs);
@@ -110,26 +112,41 @@ public class 디스크_컨트롤러 {
         private void disk_control() {
             int cur_time = 0;
             int all_turn_around_time = 0;
-            boolean hard_disk_is_empty = true;
 
-            while(true) {
-
-
-                if(hard_disk_is_empty && !pq.isEmpty()) {
-                    Job job = pq.poll();
-
-                    cur_time += job.task_time;
-                    all_turn_around_time += (cur_time - job.request_time);
-
+            while(!req_sorted_jobs.isEmpty() || !waiting_q.isEmpty()) {
+                if(!req_sorted_jobs.isEmpty() && req_sorted_jobs.peek().request_time > cur_time) {
+                    cur_time = req_sorted_jobs.peek().request_time;
                 }
+                while(!req_sorted_jobs.isEmpty() && req_sorted_jobs.peek().request_time <= cur_time) {
+                    waiting_q.add(req_sorted_jobs.poll());
+                }
+
+                Job job = waiting_q.poll();
+
+                cur_time += job.task_time;
+                all_turn_around_time += (cur_time - job.request_time);
             }
 
+            ans = all_turn_around_time / jobs_size;
         }
 
         private void init_setting(int[][] jobs) {
             ans = 0;
 
-            pq = new PriorityQueue<>();
+            jobs_size = jobs.length;
+
+            waiting_q = new PriorityQueue<>();
+
+            req_sorted_jobs = new PriorityQueue<>(new Comparator<Job>() {
+                @Override
+                public int compare(Job o1, Job o2) {
+                    return o1.request_time - o2.request_time;
+                }
+            });
+
+            for(int i = 0; i < jobs.length; i++) {
+                req_sorted_jobs.add(new Job(i, jobs[i][0], jobs[i][1]));
+            }
         }
     }
 }
