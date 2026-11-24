@@ -81,4 +81,33 @@ diffs	times	limit	result
 따라서 39354를 return 해야 합니다.
  */
 public class 퍼즐_게임_챌린지_PCCP_2 {
+    static void main() {
+        int[] diffs = new int[] {
+                1, 328, 467, 209, 54
+        };
+
+        int[] times = new int[] {
+                2, 7, 1, 4, 3
+        };
+
+        long limit = 1723L;
+
+        Solve task = new Solve();
+        System.out.println(task.solution(diffs, times, limit));
+    }
+
+    private static class Solve {
+        private int ans;
+        private int n;
+
+        public int solution(int[] diffs, int[] times, long limit) {
+            init_setting();
+
+            return ans;
+        }
+
+        private void init_setting() {
+
+        }
+    }
 }
