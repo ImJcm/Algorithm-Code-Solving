@@ -97,13 +97,22 @@ public class 퍼즐_게임_챌린지_PCCP_2 {
     }
 
     private static class Solve {
-        private int ans;
+        private int ans;    // level
         private int n;
 
         public int solution(int[] diffs, int[] times, long limit) {
             init_setting();
 
+            puzzle_game(diffs, times, limit);
+
             return ans;
+        }
+
+        /*
+            Design : level을 이분 탐색으로 설정하여 퍼즐 게임을 진행한 결과가 제한 시간 내에 해결이 가능한지 검사해야함
+         */
+        private void puzzle_game(int[] diffs, int[] times, long limit) {
+            //int level = find_proficiency_level();
         }
 
         private void init_setting() {
