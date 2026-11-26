@@ -1,5 +1,7 @@
 package Lv2;
 
+import java.util.Arrays;
+
 /*
 [PCCP 기출문제] 2번 / 퍼즐 게임 챌린지
 제출 내역
@@ -98,7 +100,6 @@ public class 퍼즐_게임_챌린지_PCCP_2 {
 
     private static class Solve {
         private int ans;    // level
-        private int n;
 
         public int solution(int[] diffs, int[] times, long limit) {
             init_setting();
@@ -110,13 +111,32 @@ public class 퍼즐_게임_챌린지_PCCP_2 {
 
         /*
             Design : level을 이분 탐색으로 설정하여 퍼즐 게임을 진행한 결과가 제한 시간 내에 해결이 가능한지 검사해야함
+            
          */
         private void puzzle_game(int[] diffs, int[] times, long limit) {
-            //int level = find_proficiency_level();
+            int l = 1, r = Arrays.stream(diffs).max().getAsInt();
+
+            while(l <= r) {
+                int level = (l + r) / 2;
+                long result = 0;
+
+                for(int i = 0; i < diffs.length; i++) {
+                    result += (diffs[i] <= level ? times[i]
+                            : (long) (diffs[i] - level) * (times[i] + times[i - 1]) + times[i]);
+                }
+
+                if(result > limit) {
+                    l = level + 1;
+                } else {
+                    r = level - 1;
+                    ans = level;
+                }
+            }
+
         }
 
         private void init_setting() {
-
+            ans = Integer.MAX_VALUE;
         }
     }
 }
