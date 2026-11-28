@@ -82,17 +82,30 @@ diffs	times	limit	result
 
 따라서 39354를 return 해야 합니다.
  */
+/*
+알고리즘 핵심
+이분탐색
+1. 1의 숙련도와 diffs에서 최대인 난이도를 양끝으로 이분탐색을 수행하여 숙련도를 결정한다.
+이때, 양끝의 숙련도가 같거나 서로 교차하면 종료한다.
+2. 결정된 숙련도로 모든 퍼즐을 풀었을 때 소요되는 시간을 구한다.
+3. 시간을 기준으로 limit와 비교한다.
+3-1. time <= limit) 숙련도를 낮춰서 1,2,3을 다시 진행한다.
+3-2. time > limit) 숙련도를 높여서 1,2,3을 진행한다.
+
+ */
 public class 퍼즐_게임_챌린지_PCCP_2 {
     static void main() {
         int[] diffs = new int[] {
-                1, 328, 467, 209, 54
+                //1, 328, 467, 209, 54
+                1, 99999, 100000, 99995
         };
 
         int[] times = new int[] {
-                2, 7, 1, 4, 3
+                //2, 7, 1, 4, 3
+                9999, 9001, 9999, 9001
         };
 
-        long limit = 1723L;
+        long limit = 3456789012L; //1723L;
 
         Solve task = new Solve();
         System.out.println(task.solution(diffs, times, limit));
@@ -132,7 +145,6 @@ public class 퍼즐_게임_챌린지_PCCP_2 {
                     ans = level;
                 }
             }
-
         }
 
         private void init_setting() {
