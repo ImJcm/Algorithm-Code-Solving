@@ -25,6 +25,10 @@ s	answer
 
 ※ 공지 - 2023년 8월 21일 테스트케이스가 추가되었습니다. 기존에 제출한 코드가 통과하지 못할 수도 있습니다.
  */
+/*
+알고리즘 핵심
+
+ */
 public class 가장_긴_팰린드롬 {
     static void main() {
         String s = new String("abacde");
@@ -46,6 +50,39 @@ public class 가장_긴_팰린드롬 {
         }
 
         private void longest_palindrome(String s) {
+
+        }
+
+        /*
+        // Efficient Test #1 - 36.91ms, #2 - 0.07ms
+        private void longest_palindrome(String s) {
+            int l = s.length();
+
+            while(ans == 0) {
+                for(int i = 0; i + l <= s.length(); i++) {
+                    if(check_palindrome(i,l,s)) {
+                        ans = l;
+                        break;
+                    }
+                }
+                l--;
+            }
+        }
+
+        private boolean check_palindrome(int l, int size, String s) {
+            int li = l, ri = l + size - 1;
+            boolean flag = true;
+
+            while(li <= ri && flag) {
+                flag = s.charAt(li++) == s.charAt(ri--);
+            }
+
+            return flag;
+        }*/
+
+        /*
+        // substring, reverse 사용으로 인한 시간초과
+        private void longest_palindrome(String s) {
             int l = s.length();
 
             while(ans == 0) {
@@ -66,7 +103,7 @@ public class 가장_긴_팰린드롬 {
             rs = new StringBuilder(s.substring(s.length() / 2 + s.length() % 2)).reverse().toString();
 
             return ls.equals(rs);
-        }
+        }*/
 
         private void init_setting(String s) {
             ans = 0;
