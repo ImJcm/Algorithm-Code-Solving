@@ -27,6 +27,49 @@ s	answer
  */
 public class 가장_긴_팰린드롬 {
     static void main() {
+        String s = new String("abacde");
+        //String s = new String("abcdcba");
 
+        Solve task = new Solve();
+        System.out.println(task.solution(s));
+    }
+
+    private static class Solve {
+        private int ans;
+
+        public int solution(String s) {
+            init_setting(s);
+
+            longest_palindrome(s);
+
+            return ans;
+        }
+
+        private void longest_palindrome(String s) {
+            int l = s.length();
+
+            while(ans == 0) {
+                for(int i = 0; i + l <= s.length(); i++) {
+                    if(check_palindrome(s.substring(i,i + l))) {
+                        ans = l;
+                        break;
+                    }
+                }
+                l--;
+            }
+        }
+
+        private boolean check_palindrome(String s) {
+            String ls, rs;
+
+            ls = s.substring(0, s.length() / 2);
+            rs = new StringBuilder(s.substring(s.length() / 2 + s.length() % 2)).reverse().toString();
+
+            return ls.equals(rs);
+        }
+
+        private void init_setting(String s) {
+            ans = 0;
+        }
     }
 }
