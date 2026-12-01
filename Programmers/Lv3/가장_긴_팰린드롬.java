@@ -1,5 +1,7 @@
 package Lv3;
 
+import java.util.Arrays;
+
 /*
 가장 긴 팰린드롬
 제출 내역
@@ -27,12 +29,20 @@ s	answer
  */
 /*
 알고리즘 핵심
+구현 or Manacher's algorithm(마나커) 알고리즘
+A. 구현
+1. 주어진 문자열 s크기를 시작으로 낮추어가며 팰린드롬 문자열인지 검사하는 방법
 
+B. 마나커 알고리즘
+1. 팰린드롬의 특징을 이용하여 i번째 문자를 기준으로 양옆으로 가장 긴 팰린드롬 문자열의 반지름을 구한다.
+2. j가 i번째 속하는 팰린드롬 문자열인지 여부를 확인하고, 중복되는 팰린드롬 검사를 생략하여 가장 긴 팰린드롬을 찾는다.
+이때, 활용되는 알고리즘은 앞선 문자열에서 팰린드롬을 검사하고 다음 팰린드롬을 검사할 때 이전의 팰린드롬 길이를 이용하여 구하므로 동적 계획법이다.
  */
 public class 가장_긴_팰린드롬 {
     static void main() {
-        String s = new String("abacde");
+        //String s = new String("abacde");
         //String s = new String("abcdcba");
+        String s = new String("cabacabad");
 
         Solve task = new Solve();
         System.out.println(task.solution(s));
@@ -50,7 +60,38 @@ public class 가장_긴_팰린드롬 {
         }
 
         private void longest_palindrome(String s) {
+            int r = 0, c = 0;
+            String ns = new_str(s);
+            int[] P = new int[ns.length()];
 
+            for(int i = 0; i < ns.length(); i++) {
+                P[i] = r < i ? 0 : Math.min(P[2 * c - i], r - i);
+
+                int li = i - P[i] - 1, ri = i + P[i] + 1;
+
+                while(0 <= li && ri < ns.length() && ns.charAt(li) == ns.charAt(ri)) {
+                    P[i]++;
+                    li--;
+                    ri++;
+                }
+
+                if(r < i + P[i]) {
+                    r = i + P[i];
+                    c = i;
+                }
+            }
+
+            ans = Arrays.stream(P).max().getAsInt();
+        }
+
+        private String new_str(String s) {
+            StringBuilder sb = new StringBuilder("#");
+
+            for(int i = 0; i < s.length(); i++) {
+                sb.append(s.charAt(i)).append("#");
+            }
+
+            return sb.toString();
         }
 
         /*
