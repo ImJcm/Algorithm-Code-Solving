@@ -57,6 +57,7 @@ public class 거스름돈 {
 
             if(dp[n] != 0) return dp[n];
 
+            // 경우의 수의 중복을 제거해야 함
             for(int i = 0; i < money.length; i++) {
                 if(n - money[i] >= 0) {
                     dp[n] += n - money[i] >= 0 ? check_change(n - money[i], money) % MOK: 0;
