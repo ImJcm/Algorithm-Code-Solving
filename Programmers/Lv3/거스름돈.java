@@ -27,4 +27,56 @@ n	money	result
 문제의 예시와 같습니다.
  */
 public class 거스름돈 {
+    static void main() {
+        int n = 5;
+        int[] money = new int[] {
+                1,2,5
+        };
+
+        Solve task = new Solve();
+        System.out.println(task.solution(n,money));
+    }
+
+    private static class Solve {
+        private final int MOK = 1_000_000_007;
+        private int ans;
+        private int[] dp;
+
+        public int solution(int n, int[] money) {
+            init_setting(n,money);
+
+            ans = check_change(n,money);
+
+            return ans;
+        }
+
+        private int check_change(int n, int[] money) {
+            if(n == 0) {
+                return 1;
+            }
+
+            if(dp[n] != 0) return dp[n];
+
+            for(int i = 0; i < money.length; i++) {
+                if(n - money[i] >= 0) {
+                    dp[n] += n - money[i] >= 0 ? check_change(n - money[i], money) % MOK: 0;
+                    /*dp[n] += 1;
+                    check_change(n - money[i], money);*/
+                }
+            //1111,112,121,211,22
+            }
+
+            return dp[n];
+        }
+
+        private void init_setting(int n, int[] money) {
+            ans = 0;
+
+            dp = new int[n + 1];
+
+            /*for(int i = 0; i < money.length; i++) {
+                dp[money[i]] = 1;
+            }*/
+        }
+    }
 }
