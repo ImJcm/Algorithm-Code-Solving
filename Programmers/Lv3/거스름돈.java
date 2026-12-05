@@ -30,7 +30,9 @@ public class 거스름돈 {
     static void main() {
         int n = 5;
         int[] money = new int[] {
+                //5,2,1
                 1,2,5
+                //1,2,3
         };
 
         Solve task = new Solve();
@@ -45,26 +47,26 @@ public class 거스름돈 {
         public int solution(int n, int[] money) {
             init_setting(n,money);
 
-            ans = check_change(n,money);
+            ans = check_change(0,n,money);
 
             return ans;
         }
 
-        private int check_change(int n, int[] money) {
-            if(n == 0) {
-                return 1;
-            }
+        private int check_change(int s, int n, int[] money) {
+            if(n == 0) return 1;
+            if(s == money.length) return 0;
 
-            if(dp[n] != 0) return dp[n];
+            //if(dp[n] != 0) return dp[n];
 
-            // 경우의 수의 중복을 제거해야 함
-            for(int i = 0; i < money.length; i++) {
+            for(int i = s; i < money.length; i++) {
                 if(n - money[i] >= 0) {
-                    dp[n] += n - money[i] >= 0 ? check_change(n - money[i], money) % MOK: 0;
-                    /*dp[n] += 1;
-                    check_change(n - money[i], money);*/
+                    dp[n] += n - money[i] >= 0 ? check_change(i,n - money[i], money) % MOK : 0;
+                    //dp[n] += 1;
+                    //check_change(n - money[i], money);
                 }
-            //1111,112,121,211,22
+                //1111,112,121,211,22
+                //11111, 122, 1112, 5
+                // 5, 221, 2111, 11111
             }
 
             return dp[n];
