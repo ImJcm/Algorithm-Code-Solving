@@ -1,5 +1,8 @@
 package Lv3;
 
+import java.util.Arrays;
+import java.util.Collections;
+
 /*
 거스름돈
 제출 내역
@@ -30,10 +33,16 @@ public class 거스름돈 {
     static void main() {
         int n = 5;
         int[] money = new int[] {
+                //1,2,3,4
+                //4,3,2,1
                 //5,2,1
                 1,2,5
+                //3,2,1
                 //1,2,3
         };
+
+        //11111,1112,122,5
+        //5,221,
 
         Solve task = new Solve();
         System.out.println(task.solution(n,money));
@@ -47,39 +56,47 @@ public class 거스름돈 {
         public int solution(int n, int[] money) {
             init_setting(n,money);
 
-            ans = check_change(0,n,money);
+            ans = check_change(0,n,money,dp);
+
+            //System.out.println(check_change_origin(0,n,money));
 
             return ans;
         }
 
-        private int check_change(int s, int n, int[] money) {
+        private int check_change(int s, int n, int[] money, int[] dp) {
             if(n == 0) return 1;
-            if(s == money.length) return 0;
 
             //if(dp[n] != 0) return dp[n];
+            if(dp[n] != 0) return 1;
 
+            long r = 0;
             for(int i = s; i < money.length; i++) {
-                if(n - money[i] >= 0) {
-                    dp[n] += n - money[i] >= 0 ? check_change(i,n - money[i], money) % MOK : 0;
-                    //dp[n] += 1;
-                    //check_change(n - money[i], money);
-                }
-                //1111,112,121,211,22
-                //11111, 122, 1112, 5
-                // 5, 221, 2111, 11111
+                r += n - money[i] >= 0 ? check_change(i,n - money[i], money, dp) : 0;
+                r %= MOK;
             }
 
+            dp[n] = (int) r;
+
             return dp[n];
+        }
+
+        // Correct Solve but, Efficient Test Time out => DP
+        private int check_change_origin(int s, int n, int[] money) {
+            if(n == 0) return 1;
+
+            long r = 0;
+            for(int i = s; i < money.length; i++) {
+                r += n - money[i] >= 0 ? check_change_origin(i,n-money[i],money) : 0;
+                r %= MOK;
+            }
+
+            return (int) r;
         }
 
         private void init_setting(int n, int[] money) {
             ans = 0;
 
             dp = new int[n + 1];
-
-            /*for(int i = 0; i < money.length; i++) {
-                dp[money[i]] = 1;
-            }*/
         }
     }
 }
