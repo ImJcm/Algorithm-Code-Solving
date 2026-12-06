@@ -1,7 +1,6 @@
 package Lv3;
 
 import java.util.Arrays;
-import java.util.Collections;
 
 /*
 거스름돈
@@ -29,6 +28,11 @@ n	money	result
 입출력 예 #1
 문제의 예시와 같습니다.
  */
+/*
+알고리즘 핵심
+dp
+1.
+ */
 public class 거스름돈 {
     static void main() {
         int n = 5;
@@ -52,32 +56,48 @@ public class 거스름돈 {
         private final int MOK = 1_000_000_007;
         private int ans;
         private int[] dp;
+        private int[][] dp2;
 
         public int solution(int n, int[] money) {
             init_setting(n,money);
 
-            ans = check_change(0,n,money,dp);
+            ans = check_change_bottom_up(n,money,dp);
 
+            //System.out.println(check_change_top_down(0,n,money,dp2));
             //System.out.println(check_change_origin(0,n,money));
 
             return ans;
         }
 
-        private int check_change(int s, int n, int[] money, int[] dp) {
-            if(n == 0) return 1;
-
-            //if(dp[n] != 0) return dp[n];
-            if(dp[n] != 0) return 1;
-
-            long r = 0;
-            for(int i = s; i < money.length; i++) {
-                r += n - money[i] >= 0 ? check_change(i,n - money[i], money, dp) : 0;
-                r %= MOK;
+        private int check_change_bottom_up(int n, int[] money, int[] dp) {
+            for(int cur : money) {
+                for(int next_cur = cur; next_cur <= n; next_cur++) {
+                    dp[next_cur] += dp[next_cur - cur]; // cur원만 써서 next_cur을 만드는 경우의 수
+                    dp[next_cur] %= MOK;
+                }
             }
 
-            dp[n] = (int) r;
+            return (int) dp[n];
+        }
 
-            return dp[n];
+        /*
+            dp[s][n] = 화폐 s번 부터 끝까지만 사용해서 n원을 만들 수 있는 경우의 수
+            Wrong Solve : Efficient Test Time out (recursive + 2-dimension)
+         */
+        private int check_change_top_down(int s, int n, int[] money, int[][] dp) {
+            if (n == 0) return 1;
+            if (dp[s][n] != -1) return dp[s][n];
+
+            long r = 0;
+            for (int i = s; i < money.length; i++) {
+                if (n - money[i] >= 0) {
+                    // i부터 다시 시작 → 같은 화폐 재사용 가능, 이전 화폐로는 돌아가지 않음 (순서 중복 방지)
+                    r += check_change_top_down(i, n - money[i], money, dp);
+                    r %= MOK;
+                }
+            }
+
+            return dp[s][n] = (int) r;
         }
 
         // Correct Solve but, Efficient Test Time out => DP
@@ -97,6 +117,13 @@ public class 거스름돈 {
             ans = 0;
 
             dp = new int[n + 1];
+            Arrays.fill(dp, -1);
+
+            //bottom_up
+            dp[0] = 1;
+
+            dp2 = new int[money.length][n + 1];
+            for(int[] r : dp2) Arrays.fill(r, -1);
         }
     }
 }
