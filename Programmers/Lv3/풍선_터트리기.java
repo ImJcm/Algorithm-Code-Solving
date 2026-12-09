@@ -40,6 +40,12 @@ a	result
 
 최후까지 남을 수 있는 풍선은 -16, -92, -71, -68, -61, -33이 써진 풍선으로 모두 6개입니다.
  */
+/*
+알고리즘 핵심
+구현
+1. i번째 위치를 기준으로 양쪽 방향으로 진행하여 최소값을 누적하여 저장하는 배열을 만든다.
+2. 각 i번째 위치를 기준으로 i-1, i+1의 최소값이 i의 값과 비교하여 조건 여부를 결정하고 ans를 갱신한다.
+ */
 public class 풍선_터트리기 {
     static void main() {
         int[] a = new int[] {
@@ -60,29 +66,50 @@ public class 풍선_터트리기 {
                 1. i번째 풍선을 기준으로 양옆 풍선들을 왼쪽과 오른쪽 방향 기준으로 각각 작은 수를 갱신하여 i-1과 i+1의 값이
                     i번째 값을 비교하여 작은 풍선을 터트리는 횟수가 1이하 인지 검사
                 2. i번째 기준으로 양옆으로 재귀를 호출하여 i번째 풍선을 살리면서, 작은 풍선 터트리기 횟수가 1이하 인지 검사
+                3. 조건에 의하면 양옆을 검사하지 않아도 한쪽이 a[i]가 가장 작은 수라면, 다른 한쪽은 어떠한 수라도 영향을 받지 않는다.
              */
 
             popping_balloon_1(a);
-            popping_balloon_2(a);
+            //popping_balloon_2(a);
+            popping_balloon_3(a);
 
             return ans;
+        }
+
+        private void popping_balloon_3(int[] a) {
+            // 왼쪽 방향 또는 오른쪽 방향 둘중 하나에서 a[i]가 최소값인지 여부를 판별하면 되므로
+            // 해당 방향으로 최소값을 저장한 side 배열을 만들어서 a[i] 기준 왼쪽 방향일 경우, a[i - 1] 또는 오른쪽 방향일 경우, a[i + 1]
+            //
+        }
+
+        private void popping_balloon_2(int[] a) {
+            // recusive 형태로 경우의 수 검사하는 방식으로 구현 예정
+            // 재귀형태로 구현하려면 결국 하나의 재귀로는 모든 a의 요소가 조건을 만족하는지 검사할 수 없다.
+            // 따라서, 재귀형태로 한쪽방향으로 최소값을 구하는 로직을 수행하지만, a[i]의 모든 요소에 각각 적용해야 한다.
         }
 
         private void popping_balloon_1(int[] a) {
             int[] lb = new int[a.length];
             int[] rb = new int[a.length];
 
-            lb[0] = 0;
-            rb[a.length - 1] = 0;
+            lb[0] = a[0];
+            rb[a.length - 1] = a[a.length - 1];
 
             for(int i = 1; i < a.length; i++) {
-                lb[i] = a[i] lb[i - 1]
+                lb[i] = Math.min(a[i], lb[i - 1]);
+                rb[a.length - 1 - i] = Math.min(a[a.length - 1 - i], rb[a.length - i]);
+            }
+            
+            for(int i = 0; i < a.length; i++) {
+                int l_ret = a[i] != lb[i] ? 1 : 0;
+                int r_ret = a[i] != rb[i] ? 1 : 0;
+                
+                ans += (l_ret + r_ret < 2 ? 1 : 0);
             }
         }
 
         private void init_setting() {
             ans = 0;
-
         }
     }
 }
