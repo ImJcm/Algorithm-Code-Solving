@@ -51,4 +51,53 @@ storage	requests	result
 창고의 초기 상태와 모든 요청을 수행한 뒤의 상태입니다. 남은 컨테이너의 수인 4를 return 해야 합니다.
  */
 public class 지게차와_크레인 {
+    static void main() {
+        String[] storage = new String[] {
+                "AZWQY", "CAABX", "BBDDA", "ACACA"
+        };
+        String[] requests = new String[] {
+                "A", "BB", "A"
+        };
+
+        Solve task = new Solve();
+        System.out.println(task.solution(storage, requests));
+    }
+
+    private static class Solve {
+        private class container {
+            int r,c;
+            String id;
+
+            public container(int r, int c, String id) {
+                this.r = r;
+                this.c = c;
+                this.id = id;
+            }
+        }
+        private int ans;
+        private container[][] n_storage;
+
+        public int solution(String[] storage, String[] requests) {
+            init_setting(storage);
+
+            forklifts_cranes(requests);
+
+            return ans;
+        }
+
+        private void forklifts_cranes(String[] requests) {
+            /*
+                design - bfs
+                1. 지게차 요청인 경우, (0,0)에서 bfs를 수행하여 요청사항의 컨테이너를 제거한 후, 해당 위치를 공백으로 만들기
+                2. 크레인 요청인 경우, 모든 위치 탐색한 후, 해당 공간 공백 처리
+             */
+        }
+
+        private void init_setting(String[] storage) {
+            ans = storage[0].length() * storage.length;
+
+            n_storage = new container[storage.length + 2][storage[0].length() + 2];
+
+        }
+    }
 }
