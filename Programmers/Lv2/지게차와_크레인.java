@@ -1,5 +1,8 @@
 package Lv2;
 
+import java.util.LinkedList;
+import java.util.Queue;
+
 /*
 지게차와 크레인
 제출 내역
@@ -50,6 +53,14 @@ storage	requests	result
 
 창고의 초기 상태와 모든 요청을 수행한 뒤의 상태입니다. 남은 컨테이너의 수인 4를 return 해야 합니다.
  */
+/*
+알고리즘 핵심
+bfs
+1. 창고 정리 시, 외부에서 컨테이너를 정리하는 것이 기본이 되므로 storage 배열의 사이드를 한칸씩 늘려 bfs를 수행한다.
+2. 요구사항에 따라 크레인과 지게차를 사용한 컨테이너 정리를 각각 조건에 맞게 수행한다.
+2-1. 지게차 시, (0,0)을 시작으로 bfs를 수행하여 요구사항의 컨테이너만을 제거하고, 그 외의 컨테이너 도달 시 종료한다.
+2-2. 크레인 시, (0,0)을 시작으로 bfs를 수행하여 요구사항의 컨테이너만을 제거하고, 그 외의 컨테이너 도달 시 종료하지 않고 모든 컨테이너를 조사한다.
+ */
 public class 지게차와_크레인 {
     static void main() {
         String[] storage = new String[] {
@@ -76,21 +87,70 @@ public class 지게차와_크레인 {
         }
         private int ans;
         private container[][] n_storage;
+        private int[][] dir = new int[][] {{0,-1}, {0,1}, {1,0}, {-1,0}};
 
         public int solution(String[] storage, String[] requests) {
             init_setting(storage);
 
-            forklifts_cranes(requests);
+            for(String s : requests) {
+                if(s.length() > 1) {
+                    warehouse_cleanup(s.substring(0,1),"cranes");
+                } else {
+                    warehouse_cleanup(s,"forklifts");
+                }
+                print();
+            }
 
             return ans;
         }
 
-        private void forklifts_cranes(String[] requests) {
-            /*
-                design - bfs
-                1. 지게차 요청인 경우, (0,0)에서 bfs를 수행하여 요청사항의 컨테이너를 제거한 후, 해당 위치를 공백으로 만들기
-                2. 크레인 요청인 경우, 모든 위치 탐색한 후, 해당 공간 공백 처리
-             */
+        private void warehouse_cleanup(String request, String kind) {
+            Queue<container> q = new LinkedList<container>();
+            boolean[][] visited = new  boolean[n_storage.length][n_storage[0].length];
+
+            q.add(new container(0, 0, "."));
+            visited[0][0] = true;
+
+            while(!q.isEmpty()) {
+                container c = q.poll();
+
+                switch (kind) {
+                    case "cranes":
+                        if(c.id.equals(request)) {
+                            ans--;
+                            n_storage[c.r][c.c].id = ".";
+                        }
+                        break;
+                    case "forklifts":
+                        if(c.id.equals(request)) {
+                            ans--;
+                            n_storage[c.r][c.c].id = ".";
+                            continue;
+                        } else if(!c.id.equals(".")) continue;
+                }
+
+
+
+                for(int[] d : dir) {
+                    int nr = c.r + d[0];
+                    int nc = c.c + d[1];
+
+                    if(nr < 0 || nr >= n_storage.length || nc < 0 || nc >= n_storage[0].length || visited[nr][nc]) continue;
+
+                    q.add(n_storage[nr][nc]);
+                    visited[nr][nc] = true;
+                }
+            }
+        }
+
+        private void print() {
+            for(int i = 0; i < n_storage.length; i++) {
+                for(int j = 0; j < n_storage[i].length; j++) {
+                    System.out.print(n_storage[i][j].id + " ");
+                }
+                System.out.println();
+            }
+
         }
 
         private void init_setting(String[] storage) {
@@ -98,6 +158,15 @@ public class 지게차와_크레인 {
 
             n_storage = new container[storage.length + 2][storage[0].length() + 2];
 
+            for(int i = 0; i < n_storage.length; i++) {
+                for(int j = 0; j < n_storage[0].length; j++) {
+                    if(i == 0 || j == 0 || i == n_storage.length - 1 || j == n_storage[0].length - 1) {
+                        n_storage[i][j] = new container(i, j, ".");
+                    } else {
+                        n_storage[i][j] = new container(i, j, Character.toString(storage[i - 1].charAt(j - 1)));
+                    }
+                }
+            }
         }
     }
 }
