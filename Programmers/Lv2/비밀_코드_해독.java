@@ -95,6 +95,7 @@ public class 비밀_코드_해독 {
 
     private static class Solve {
         private int solve_ans;
+        private int m;
 
         public int solution(int n, int[][] q, int[] ans) {
             init_setting(n,q,ans);
@@ -103,6 +104,9 @@ public class 비밀_코드_해독 {
         }
 
         private void init_setting(int n, int[][] q, int[] ans) {
+            solve_ans = 0;
+            m = q.length;
+
 
         }
     }
