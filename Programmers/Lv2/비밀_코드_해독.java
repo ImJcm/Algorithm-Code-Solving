@@ -78,4 +78,32 @@ n	q	ans	result
 따라서 5를 return 해야 합니다.
  */
 public class 비밀_코드_해독 {
+    static void main() {
+        int n = 10; // 15;
+        int[][] q = new int[][] {
+                {1, 2, 3, 4, 5}, {6, 7, 8, 9, 10}, {3, 7, 8, 9, 10}, {2, 5, 7, 9, 10}, {3, 4, 5, 6, 7}
+                //{2, 3, 9, 12, 13}, {1, 4, 6, 7, 9}, {1, 2, 8, 10, 12}, {6, 7, 11, 13, 15}, {1, 4, 10, 11, 14}
+        };
+        int[] ans = new int[] {
+                2, 3, 4, 3, 3
+                //2, 1, 3, 0, 1
+        };
+
+        Solve task = new Solve();
+        System.out.println(task.solution(n,q,ans));
+    }
+
+    private static class Solve {
+        private int solve_ans;
+
+        public int solution(int n, int[][] q, int[] ans) {
+            init_setting(n,q,ans);
+
+            return solve_ans;
+        }
+
+        private void init_setting(int n, int[][] q, int[] ans) {
+
+        }
+    }
 }
