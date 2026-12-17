@@ -1,5 +1,7 @@
 package Lv2;
 
+import java.util.HashSet;
+
 /*
 비밀 코드 해독
 제출 내역
@@ -77,6 +79,12 @@ n	q	ans	result
 [5, 8, 9, 10, 12]
 따라서 5를 return 해야 합니다.
  */
+/*
+알고리즘 핵심
+set, bruteforce
+1. 1 ~ n까지의 오름차순 비밀 코드를 생성하고, 생성된 비밀 코드를 해독하여 조건에 맞는지 검사한다.
+비밀 코드를 생성하는 기능은 n_C_5, 비밀 코드 해석은 (q의 길이 * 5)만큼 수행한다.
+ */
 public class 비밀_코드_해독 {
     static void main() {
         int n = 10; // 15;
@@ -95,19 +103,53 @@ public class 비밀_코드_해독 {
 
     private static class Solve {
         private int solve_ans;
-        private int m;
+        private int _n,m;
+        private int[] _ans;
+        private int[][] _q;
+        private HashSet<Integer> codes;
+        private final int MAX_LEN = 5;
 
         public int solution(int n, int[][] q, int[] ans) {
             init_setting(n,q,ans);
 
+            secret_code_gen(0,1);
+
             return solve_ans;
+        }
+
+        private void secret_code_gen(int i, int ni) {
+            if(i == MAX_LEN) {
+                solve_ans = secret_code_decoding() ? solve_ans + 1 : solve_ans;
+                return;
+            }
+
+            for(int j = ni; j <= _n - 4 + i; j++) {
+                codes.add(j);
+                secret_code_gen(i + 1, j + 1);
+                codes.remove(j);
+            }
+        }
+
+        private boolean secret_code_decoding() {
+            for(int i = 0; i < _q.length; i++) {
+                int cnt = 0;
+                for(int c : _q[i]) {
+                    cnt = codes.contains(c) ? cnt + 1 : cnt;
+                }
+                if(cnt != _ans[i]) return false;
+            }
+            return true;
         }
 
         private void init_setting(int n, int[][] q, int[] ans) {
             solve_ans = 0;
             m = q.length;
 
+            codes = new HashSet<>();
 
+            _n = n;
+            _q = q;
+            _ans = ans;
         }
     }
 }
