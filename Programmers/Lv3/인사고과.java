@@ -1,5 +1,8 @@
 package Lv3;
 
+import java.util.Arrays;
+import java.util.Comparator;
+
 /*
 인사고과
 제출 내역
@@ -23,4 +26,104 @@ scores	result
 ※ 공지 - 2024년 11월 4일 테스트케이스가 추가되었습니다. 기존에 제출한 코드가 통과하지 못할 수도 있습니다.
  */
 public class 인사고과 {
+    static void main() {
+        int[][] scores = new int[][] {
+                {2,2},{1,4},{3,2},{3,2},{2,1}  
+        };
+
+        Solve task = new Solve();
+        System.out.println(task.solution(scores));
+    }
+
+    private static class Solve {
+        private class Scores {
+            int a,b,rank;
+            boolean incentive;
+
+            public Scores(int a, int b, int rank, boolean incentive) {
+                this.a = a;
+                this.b = b;
+                this.rank = rank;
+                this.incentive = incentive;
+            }
+        }
+        private int ans;
+        private Scores wanho;
+        private Scores[] employees;
+
+        private Comparator<Scores> sorter_1 = new Comparator<Scores>() {
+            @Override
+            public int compare(Scores o1, Scores o2) {
+               if(o1.a == o2.a) {
+                   return o1.b - o2.b;
+               }
+               return o2.a - o1.a;
+            }
+        };
+        private Comparator<Scores> sorter_2 = new Comparator<Scores>() {
+            @Override
+            public int compare(Scores o1, Scores o2) {
+                return (o2.a + o2.b) - (o1.a + o1.b);
+            }
+        };
+
+        public int solution(int[][] scores) {
+            init_setting(scores);
+
+            performance_appraisal();
+
+            return ans;
+        }
+
+        private void performance_appraisal() {
+            Scores[] s1 = Arrays.stream(employees)
+                    .sorted(sorter_1)
+                    .toArray(Scores[]::new);
+
+            int peer_max_point = -1;
+
+            for(Scores s : s1) {
+                if(peer_max_point > s.b) {
+                    s.incentive = false;
+                } else {
+                    s.incentive = true;
+                }
+
+                peer_max_point = Math.max(peer_max_point, s.b);
+            }
+
+            Scores[] s2 = Arrays.stream(s1)
+                    .sorted(sorter_2)
+                    .toArray(Scores[]::new);
+
+            int rank = 1, cum = 1;
+            int std = 0;
+            for(int i = 0; i < s2.length; i++) {
+                if(s2[i].incentive) {
+                    if(s2[i].a + s2[i].b == std) {
+                        s2[i].rank = rank;
+                        cum++;
+                    } else {
+                        s2[i].rank = rank + cum;
+                        cum = 1;
+                    }
+                    std = s2[i].a + s2[i].b;
+                }
+            }
+
+            ans = wanho.rank;
+        }
+
+        private void init_setting(int[][] scores) {
+            ans = -1;
+
+            employees = new Scores[scores.length];
+
+            for(int i = 0; i < scores.length; i++) {
+                employees[i] = new Scores(scores[i][0], scores[i][1], -1, false);
+            }
+
+            wanho = employees[0];
+        }
+    }
 }
