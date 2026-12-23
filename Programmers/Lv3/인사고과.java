@@ -111,7 +111,9 @@ public class 인사고과 {
             return ans;
         }
 
-
+        private void performance_appraisal_A() {
+            
+        }
 
         private void performance_appraisal() {
             Scores[] s1 = Arrays.stream(employees)
