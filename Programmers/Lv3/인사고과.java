@@ -92,6 +92,17 @@ public class 인사고과 {
             }
         };
 
+        private Comparator<Scores> sorter_3 = new Comparator<Scores>() {
+            @Override
+            public int compare(Scores o1, Scores o2) {
+                if(o2.a + o2.b == o1.a + o1.b) {
+                    return o1.a - o2.a;
+                } else {
+                    return o2.a + o2.b - o1.a + o1.b;
+                }
+            }
+        };
+
         public int solution(int[][] scores) {
             init_setting(scores);
 
@@ -99,6 +110,8 @@ public class 인사고과 {
 
             return ans;
         }
+
+
 
         private void performance_appraisal() {
             Scores[] s1 = Arrays.stream(employees)
