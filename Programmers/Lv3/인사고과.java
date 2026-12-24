@@ -112,7 +112,7 @@ public class 인사고과 {
         }
 
         private void performance_appraisal_A() {
-            
+            // sorter 1 + 2를 동시에 하고 기존의 로직을 수행하면 되지 않을까 생각
         }
 
         private void performance_appraisal() {
