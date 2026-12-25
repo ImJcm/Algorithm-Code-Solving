@@ -106,13 +106,21 @@ public class 인사고과 {
         public int solution(int[][] scores) {
             init_setting(scores);
 
-            performance_appraisal_A();
+            //performance_appraisal_wrong();
             performance_appraisal();
 
             return ans;
         }
 
-        private void performance_appraisal_A() {
+        /*
+            근무태도와 동료평가 점수를 합한 결과를 내림차순, 같을 경우 두 점수의 차가 작은 것을 오름차순으로 정렬하여
+            첫번째 인덱스의 근무태도와 동료평가 점수를 기준으로 조건 여부를 검사하려고 하였으나 두 점수의 차가 작다고
+            인센티브를 받을 수 있는 여부가 결정되지 않았다.
+            ex) {5,5}, {7,3}, {4,3} 일때, {5,5}에는 {6,1}이 인센티브를 받지만 {7,3}에는 받지 못한다.
+            O(2n) = 정렬 + 순위 결정의 로직으로 구현하려 하였으나, 임의의 사원은 자신보다 높은 합의 점수를 가진 사원을 찾아야 하므로
+            추가적인 순차탐색이 필요하다고 생각한다.
+         */
+        private void performance_appraisal_wrong() {
             Scores[] s3 = Arrays.stream(employees)
                     .sorted(sorter_3)
                     .toArray(Scores[]::new);
