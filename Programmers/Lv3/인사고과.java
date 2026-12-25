@@ -108,8 +108,13 @@ public class 인사고과 {
 
             //performance_appraisal_wrong();
             performance_appraisal();
+            performance_appraisal_another();
 
             return ans;
+        }
+
+        private void performance_appraisal_another() {
+            //https://20240228.tistory.com/285
         }
 
         /*
