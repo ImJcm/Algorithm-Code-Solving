@@ -52,8 +52,8 @@ public class 인사고과 {
     static void main() {
         int[][] scores = new int[][] {
                 //{2,2},{1,4},{3,2},{3,2},{2,1}
-                //{4, 6}, {9, 4}, {8, 6}, {6, 5}
-                {1,2},{2,3}
+                {4, 6}, {9, 4}, {8, 6}, {6, 5}
+                //{1,2},{2,3}
         };
 
         Solve task = new Solve();
@@ -96,9 +96,9 @@ public class 인사고과 {
             @Override
             public int compare(Scores o1, Scores o2) {
                 if(o2.a + o2.b == o1.a + o1.b) {
-                    return o1.a - o2.a;
+                    return (o1.a - o2.b) - (o2.a - o2.b);
                 } else {
-                    return o2.a + o2.b - o1.a + o1.b;
+                    return (o2.a + o2.b) - (o1.a + o1.b);
                 }
             }
         };
@@ -106,13 +106,37 @@ public class 인사고과 {
         public int solution(int[][] scores) {
             init_setting(scores);
 
+            performance_appraisal_A();
             performance_appraisal();
 
             return ans;
         }
 
         private void performance_appraisal_A() {
-            // sorter 1 + 2를 동시에 하고 기존의 로직을 수행하면 되지 않을까 생각
+            Scores[] s3 = Arrays.stream(employees)
+                    .sorted(sorter_3)
+                    .toArray(Scores[]::new);
+
+            int rank = 0, cum = 1;
+            int std = -1;
+            int p_a = s3[0].a, p_b = s3[0].b;
+            for(int i = 0; i < s3.length; i++) {
+                if(s3[i].a < p_a && s3[i].b < p_b) {
+                    continue;
+                } else {
+                    if(s3[i].a + s3[i].b == std) {
+                        s3[i].rank = rank;
+                        cum++;
+                    } else {
+                        s3[i].rank = rank + cum;
+                        rank += cum;
+                        cum = 1;
+                    }
+                }
+                std = s3[i].a + s3[i].b;
+            }
+
+            ans = wanho.rank;
         }
 
         private void performance_appraisal() {
