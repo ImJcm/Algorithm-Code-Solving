@@ -51,8 +51,8 @@ scores	result
 public class 인사고과 {
     static void main() {
         int[][] scores = new int[][] {
-                //{2,2},{1,4},{3,2},{3,2},{2,1}
-                {4, 6}, {9, 4}, {8, 6}, {6, 5}
+                {2,2},{1,4},{3,2},{3,2},{2,1}
+                //{4, 6}, {9, 4}, {8, 6}, {6, 5}
                 //{1,2},{2,3}
         };
 
@@ -107,14 +107,37 @@ public class 인사고과 {
             init_setting(scores);
 
             //performance_appraisal_wrong();
-            performance_appraisal();
+            //performance_appraisal();
             performance_appraisal_another();
 
             return ans;
         }
 
         private void performance_appraisal_another() {
-            //https://20240228.tistory.com/285
+            //https://20240228.tistory.com/285 참고
+            Scores[] s1 = Arrays.stream(employees)
+                    .sorted(sorter_1)
+                    .toArray(Scores[]::new);
+
+            int rank = 0;
+            int cur_work_point = s1[0].a;
+            int std = wanho.a + wanho.b;
+            int max_peer_point = -1;
+
+            for(int i = 0; i < s1.length; i++) {
+                if(s1[i].b > max_peer_point) {
+                    rank++;
+                    cur_work_point = s1[i].a;
+                }
+
+                if(s1[i] == wanho && wanho.a == cur_work_point) {
+                    wanho.rank = rank;
+                    break;
+                }
+                max_peer_point = Math.max(max_peer_point, s1[i].b);
+            }
+
+            ans = wanho.rank;
         }
 
         /*
