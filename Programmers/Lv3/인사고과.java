@@ -51,9 +51,9 @@ scores	result
 public class 인사고과 {
     static void main() {
         int[][] scores = new int[][] {
-                {2,2},{1,4},{3,2},{3,2},{2,1}
+                //{2,2},{1,4},{3,2},{3,2},{2,1}
                 //{4, 6}, {9, 4}, {8, 6}, {6, 5}
-                //{1,2},{2,3}
+                {1,2},{2,3}
         };
 
         Solve task = new Solve();
@@ -85,6 +85,7 @@ public class 인사고과 {
                return o2.a - o1.a;
             }
         };
+
         private Comparator<Scores> sorter_2 = new Comparator<Scores>() {
             @Override
             public int compare(Scores o1, Scores o2) {
@@ -113,31 +114,33 @@ public class 인사고과 {
             return ans;
         }
 
-        private void performance_appraisal_another() {
+        /*
             //https://20240228.tistory.com/285 참고
+            모든 사원의 순위를 결정하는 것이 아닌 완호의 종합점수를 기준으로 상대적인 순위를 결정하는 로직을 이용
+            즉, 완호의 종합 점수를 기준으로 앞선 s1[i]의 종합 점수가 높다면 순위를 증가시킨다.
+         */
+        private void performance_appraisal_another() {
             Scores[] s1 = Arrays.stream(employees)
                     .sorted(sorter_1)
                     .toArray(Scores[]::new);
 
-            int rank = 0;
-            int cur_work_point = s1[0].a;
+            int rank = 1;
             int std = wanho.a + wanho.b;
             int max_peer_point = -1;
 
             for(int i = 0; i < s1.length; i++) {
-                if(s1[i].b > max_peer_point) {
-                    rank++;
-                    cur_work_point = s1[i].a;
+                boolean incentive = true;
+                if(s1[i].b < max_peer_point) {
+                    incentive = false;
                 }
 
-                if(s1[i] == wanho && wanho.a == cur_work_point) {
-                    wanho.rank = rank;
-                    break;
-                }
+                if(s1[i] == wanho && !incentive) return;
+                if(incentive && std < s1[i].a + s1[i].b) rank++;
+
                 max_peer_point = Math.max(max_peer_point, s1[i].b);
             }
 
-            ans = wanho.rank;
+            ans = rank;
         }
 
         /*
