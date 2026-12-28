@@ -115,7 +115,7 @@ public class 인사고과 {
             init_setting(scores);
 
             //performance_appraisal_wrong();
-            //performance_appraisal();
+            performance_appraisal();
             performance_appraisal_another();
 
             return ans;
