@@ -38,6 +38,19 @@ n	t	m	timetable	answer
 10	60	45	["23:59","23:59", "23:59", "23:59", "23:59", "23:59", "23:59", "23:59", "23:59", "23:59", "23:59", "23:59", "23:59", "23:59", "23:59", "23:59"]	"18:00"
 해설 보러가기
  */
+/*
+알고리즘 핵심
+정렬 + 문자열 + 구현
+1. n회차까지 각 회차에서 콘이 버스를 탈 수 있는 가장 최대 늦은 시간을 구하여 갱신한다.
+2-1. i회차 버스에서 모든 승객이 탈 수 있는 경우, 콘이 타기 위해서 마지막 승객의 시간보다 빨라야하므로, 마지막 승객 시간의 - 1 분으로 정한다.'
+2-2. i회차 버스에서 자리가 남는 경우, 콘이 타기 위해서 배차시간이 가장 늦은 시간에 탈 수 있는 시간이므로 배차시간으로 정한다.
+3. 모든 배차가 끝난 후, ans는 1,2 과정을 통해 각 배차에서 가장 늦은 시간을 갱신하므로 ans를 출력한다.
+
+이때, 실행 시간을 조금 더 줄일 수 있는 방법은
+- bus_time을 문자열 대신 정수형으로 (min) 형태로 저장해두어 각 사원의 탑승시간으로 처리를 수행하는 것
+- 콘의 최대 늦은 시간을 구하기 위해 마지막 승객의 탑승 시간을 split을 통해 구하는데 이를 고정된 자리이므로 charAt을 통해 아스키코드의 값으로
+추출하는 방법 (charAt() - '0')
+ */
 public class _1차_셔틀버스 {
     static void main() {
         int n = 2;
@@ -62,13 +75,17 @@ public class _1차_셔틀버스 {
             return ans;
         }
 
+        /*
+            버스에 정원이 다 차있는 경우, 마지막인원 시간 -1분
+            버스에 정원이 다 차있지 않을때, 배차시간이 최대 시간
+        */
         private void shuttle_bus(int n, int t, int m, String[] timetable) {
             Arrays.sort(timetable);
 
             for(int i = 0, j = 0; i < n; i++) {
                 int hour = 9 + (t * i / 60);
                 int min = (t * i % 60);
-                String bus_time = String.format("%2d:%2d",hour,min);
+                String bus_time = String.format("%02d:%02d",hour,min);
 
                 int passengers_cnt = 0;
 
@@ -79,12 +96,20 @@ public class _1차_셔틀버스 {
                 }
 
                 if(passengers_cnt == m) {
+                    String[] split = timetable[j - 1].split(":");
+                    hour = Integer.parseInt(split[0]);
+                    min = Integer.parseInt(split[1]);
 
+                    if(min - 1 < 0) {
+                        hour--;
+                        min = 59;
+                    } else {
+                        min--;
+                    }
+                    ans =  String.format("%02d:%02d", hour, min);
                 } else {
-
+                    ans = bus_time;
                 }
-
-                //ans = bus_time;
             }
         }
 
